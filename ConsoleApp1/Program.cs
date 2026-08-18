@@ -5,8 +5,10 @@ class Program
     // Replace with your actual bot token from @BotFather
 
     // Replace with your actual Telegram user ID from @userinfobot
-    private const string BOT_TOKEN = "8763906869:AAErh6X2UQuJ2QOGQx7Qhv5kHV0NRIp-cos";
-    private const long YOUR_USER_ID = 7526176719;
+    private const string BOT_TOKEN = "YOUR BTO TOKEN ";
+    
+    // your telegram user id
+    private const long YOUR_USER_ID = 123456789;
     
     public static async Task Main(string[] args)
     {
