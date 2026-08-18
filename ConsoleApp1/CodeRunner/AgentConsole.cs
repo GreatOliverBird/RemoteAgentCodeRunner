@@ -16,7 +16,8 @@ public class AgentConsole
     public DateTime ActivationDate { get; private set; }
     public string OsName { get; private set; }
     public string OsVersion { get; private set; }
-
+    
+    private readonly CodeRunner _CodeRunner;
     
     
     public AgentConsole()
@@ -29,13 +30,19 @@ public class AgentConsole
         ActivationDate = config.CreatedDate;
         OsName = Environment.OSVersion.ToString();
         OsVersion = Environment.OSVersion.VersionString;
+
+        _CodeRunner = new CodeRunner();
+    }
+    public string ExecuteCommand(string command)
+    {
+        return _CodeRunner.ExecuteCommand(command);
     }
 
     public static readonly string ConfigDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RemoteAgent");
     public static readonly string ConfigFile = Path.Combine(ConfigDirectory, "config.json");
 
 
-    public AgentConfig  GetOrCreateAgentConfig()
+    public AgentConfig GetOrCreateAgentConfig()
     {
         if (!Directory.Exists(ConfigDirectory))
         {
@@ -83,14 +90,6 @@ public class AgentConsole
         return newConfig;
     }
     
-
-
-    public class AgentConfig
-    {
-        public string AgentUUID { get; set; }
-        public DateTime CreatedDate { get; set; }
-        public string MachineName { get; set; }
-    }
     
     
     public override string ToString()
