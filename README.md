@@ -1,38 +1,41 @@
-# RemoteAgentCodeRunner
+# 🤖 RemoteAgentCodeRunner
 
-A remote agent console application that runs on target machines to provide system information and execute terminal commands remotely.
+> 💻 Execute terminal commands and monitor system information remotely via Telegram!
 
-## Overview
+## 📋 Overview
 
-RemoteAgentCodeRunner is a lightweight agent that:
-- Generates a unique identifier (UUID) for each machine
-- Collects and displays system information
-- Executes terminal commands on the host machine
-- Persists configuration across restarts
+RemoteAgentCodeRunner is a powerful remote agent that runs on your machine and lets you control it through a Telegram bot. Built with C# and .NET 9, it provides a seamless bridge between your Telegram chat and your terminal.
 
-## Features
+## ✨ Features
 
-- **Unique Machine Identification**: Each installation gets a persistent UUID
-- **System Information Gathering**: 
-  - Machine name
-  - OS name and version
-- **Command Execution**: Run terminal commands and capture output
-- **Cross-Platform**: Works on Windows, Linux, and macOS
-- **Persistent Configuration**: UUID and settings are saved locally
+- 🆔 **Unique Machine Identification** - Persistent UUID for each installation
+- 📊 **System Information Gathering**:
+  - 🖥 Machine name
+  - 💿 OS name and version
+- ⚡ **Remote Command Execution** - Run terminal commands from Telegram
+- 🤖 **Telegram Bot Integration** - Control your machine from anywhere
+- 🔒 **User Authentication** - Only authorized users can access
+- 🌐 **Proxy Support** - Works with VPN/proxy services
+- 💾 **Persistent Configuration** - Settings saved locally
 
-## Requirements
+## 🚀 Getting Started
 
-- .NET 9.0 SDK or later
-- Supported Operating Systems:
-  - Windows 10/11
-  - Linux (most distributions)
-  - macOS 10.15+
+### Prerequisites
 
-## Installation
+- ✅ .NET 9.0 SDK or later
+- ✅ Telegram account
+- ✅ A Telegram bot token (from @BotFather)
+- ✅ Your Telegram user ID (from @userinfobot)
 
-### From Source
+### Installation
 
-1. Clone the repository:
 ```bash
+# Clone the repository
 git clone git@github.com:GreatOliverBird/RemoteAgentCodeRunner.git
 cd RemoteAgentCodeRunner
+
+# Build the project
+dotnet build
+
+# Run the agent
+dotnet run
